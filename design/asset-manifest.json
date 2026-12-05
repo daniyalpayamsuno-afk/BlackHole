@@ -1,0 +1,226 @@
+[
+  {
+    "file": "Assets/brand.png",
+    "dimensions": [
+      600,
+      50
+    ],
+    "sha256": "459c03c9c6af7a80c4f1b9eb294cff558809c2df28192d48571f7fc59a8c6d04"
+  },
+  {
+    "file": "Assets/bypasskey.png",
+    "dimensions": [
+      236,
+      100
+    ],
+    "sha256": "c039a1c7e60f6f70e79032208877df70d96514b63e6842931262f0d681d8693f"
+  },
+  {
+    "file": "Assets/bypasskeyon.png",
+    "dimensions": [
+      236,
+      100
+    ],
+    "sha256": "96e375bad3004cf63c998ef93f839d54f992b87ad4ee35e529ed64ca7f97975d"
+  },
+  {
+    "file": "Assets/freezekey.png",
+    "dimensions": [
+      240,
+      110
+    ],
+    "sha256": "4bfb0189ae913efb2a8fa13f324432c6eb8fdb06b7442eb05983d13b09f3116a"
+  },
+  {
+    "file": "Assets/freezekeyon.png",
+    "dimensions": [
+      240,
+      110
+    ],
+    "sha256": "588d33292f840765497079bf25bab8e4418a5bf42ee0660c93e2ad32676715b6"
+  },
+  {
+    "file": "Assets/gravitycap.png",
+    "dimensions": [
+      792,
+      792
+    ],
+    "sha256": "cbd82bba07f5fef95522bd75097449daad409dba52150f9bd64c4ce70b69b352"
+  },
+  {
+    "file": "Assets/housing.png",
+    "dimensions": [
+      3168,
+      1980
+    ],
+    "sha256": "fc27ef8fbe218d7b921cea2fd83f24ba3faa317f8141bda16ab4160698061c06"
+  },
+  {
+    "file": "Assets/legendeventhorizon.png",
+    "dimensions": [
+      367,
+      31
+    ],
+    "sha256": "e616f67d406b2badbbfd762660894c3d087db0fb466a292355873391ff8ded38"
+  },
+  {
+    "file": "Assets/legendfreeze.png",
+    "dimensions": [
+      150,
+      31
+    ],
+    "sha256": "68f4937d82d0df7d17c1ac55bd3a3071bc16e06af7259a40e91a93e54ba4d4ff"
+  },
+  {
+    "file": "Assets/legendgravity.png",
+    "dimensions": [
+      321,
+      54
+    ],
+    "sha256": "9df5b162aac335f6a19469d1374a74bfd34adbef73d0c63af491903788cb5e84"
+  },
+  {
+    "file": "Assets/legendmass.png",
+    "dimensions": [
+      116,
+      31
+    ],
+    "sha256": "d12403c6129afc05512cedeae65b28083f17763eb05263278ed9ddef5b1a1c1f"
+  },
+  {
+    "file": "Assets/legendmix.png",
+    "dimensions": [
+      76,
+      31
+    ],
+    "sha256": "c05c7b304c5df2e7bb6dc6b3ba0093083368bce188c5c626bce45150f52a0d4d"
+  },
+  {
+    "file": "Assets/legendmotion.png",
+    "dimensions": [
+      183,
+      31
+    ],
+    "sha256": "7281ed6d78f43c7bdadd25a928aa4a847b076c297265121a47f42653e15fa196"
+  },
+  {
+    "file": "Assets/legendpull.png",
+    "dimensions": [
+      101,
+      31
+    ],
+    "sha256": "b95f6aeb4ce44893a37ad5128a1e22970e1400eb2d84ad82da7044e7c56c9675"
+  },
+  {
+    "file": "Assets/legendtime.png",
+    "dimensions": [
+      101,
+      31
+    ],
+    "sha256": "05791eb17a2cd0deab9074679c90bd86e3aeb80a34788ceb9f4f1289856e3ba2"
+  },
+  {
+    "file": "Assets/nav.png",
+    "dimensions": [
+      640,
+      100
+    ],
+    "sha256": "a090dac27d81633d2d4f4c4b2d1c776517a27caca18c3ab8282e3da49e934e25"
+  },
+  {
+    "file": "Assets/savekey.png",
+    "dimensions": [
+      156,
+      100
+    ],
+    "sha256": "83f801a3f454070c25be3d99a397d7aa442df92f8515cf3729c85a39e12233bc"
+  },
+  {
+    "file": "Assets/smallcap.png",
+    "dimensions": [
+      220,
+      220
+    ],
+    "sha256": "5aaf22547dab68c0420db2fe84378dc2ea9d4f5308376cf55dcb37e96647a736"
+  },
+  {
+    "file": "Assets/wordmark.png",
+    "dimensions": [
+      541,
+      50
+    ],
+    "sha256": "61b1cd2b4858bca22851b778eb82123be98323f833ddaa22f4711fe39fd88da7"
+  },
+  {
+    "file": "design/layers/panel-1051-147.png",
+    "dimensions": [
+      1040,
+      492
+    ],
+    "sha256": "4d69d43d99324542ed34cf614fc513cf45bca4544f23e1279e314b011dd05b9e"
+  },
+  {
+    "file": "design/layers/panel-1051-405.png",
+    "dimensions": [
+      1040,
+      452
+    ],
+    "sha256": "d7068c777d421398f32eefa423be4988b688da29d18f122ca818d860c0a3a55a"
+  },
+  {
+    "file": "design/layers/panel-1051-642.png",
+    "dimensions": [
+      1040,
+      500
+    ],
+    "sha256": "830617dd31123e92476b16884bb7c923bd75996a6026ab374bf9204ac0061e9d"
+  },
+  {
+    "file": "design/layers/panel-13-21.png",
+    "dimensions": [
+      3116,
+      198
+    ],
+    "sha256": "d5a4f6491277cfb9b87924ed4f04c5003d101970877d370dc8a0ef5d77691218"
+  },
+  {
+    "file": "design/layers/panel-14-143.png",
+    "dimensions": [
+      982,
+      1508
+    ],
+    "sha256": "272d47442854e3e4197e085aa8ce4880b1ae4aa8bd621be6b1b1a51ecf8e3a3d"
+  },
+  {
+    "file": "design/layers/panel-4-4.png",
+    "dimensions": [
+      3152,
+      1964
+    ],
+    "sha256": "c8498cdf1fd8910c4de707828c7cb9e8b4c14c4a4e2f0f8259b6d5b3cb96d9a1"
+  },
+  {
+    "file": "design/layers/panel-519-140.png",
+    "dimensions": [
+      1034,
+      1512
+    ],
+    "sha256": "9cb671db7ad29c92eeec490d0aa565e5e2d74e7139f21c2db551b064cab9b2c4"
+  },
+  {
+    "file": "design/reference-default.png",
+    "dimensions": [
+      2304,
+      1440
+    ],
+    "sha256": "444e7704fe82c2e04acfed95d8ec2a0070dfd90b8f3017d00157ed5d4366b4dc"
+  },
+  {
+    "file": "design/reference-extreme.png",
+    "dimensions": [
+      2304,
+      1440
+    ],
+    "sha256": "39da300ee3030383c2e21bbe13caca2b96a316f09e13bd2c6891f79a9979a455"
+  }
+]
