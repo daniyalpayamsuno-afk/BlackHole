@@ -23,8 +23,12 @@ jobs:
           if (!$binary) { throw "Missing VST3 executable" }
           $pe = [IO.File]::ReadAllBytes($binary.FullName)
           $offset = [BitConverter]::ToInt32($pe,60)
-          if ([BitConverter]::ToUInt16($pe,$offset+4) -ne 0x8664) { throw "Expected x64" }
-          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath Black-Hole-Windows-x64-VST3.zip
+          $machine = [BitConverter]::ToUInt16($pe,$offset+4)
+          if ($machine -ne 0x8664) { throw ("Expected x64 (0x8664), got 0x{0:X4}" -f $machine) }
+          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath Black-Hole-Windows-x64-VST3.zip -Force
+          $zip = Get-Item Black-Hole-Windows-x64-VST3.zip
+          $hash = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+          Write-Output "::notice title=Windows x64 VST3 Verified::PE=0x8664 size=$($zip.Length)B sha256=$hash"
       - uses: actions/upload-artifact@v4
         with:
           name: Black-Hole-Windows-x64-VST3
@@ -44,19 +48,55 @@ jobs:
           if-no-files-found: error
       - name: Verify architectures, sign locally, validate and package AU
         run: |
-          set -eu
+          set -euo pipefail
           component="build/BlackHole_artefacts/Release/AU/BLACK HOLE.component"
-          lipo -verify_arch arm64 x86_64 "$component/Contents/MacOS/BLACK HOLE"
-          codesign --force --deep --sign - "$component"
+          binary="$component/Contents/MacOS/BLACK HOLE"
+          if [ ! -f "$binary" ]; then
+            echo "::error title=Missing AU Binary::Expected binary at $binary"
+            find build -maxdepth 5 || true
+            exit 1
+          fi
+          archs=$(lipo -archs "$binary")
+          echo "Detected architectures: $archs"
+          lipo "$binary" -verify_arch arm64 x86_64
+          codesign --force --deep --sign - --timestamp=none "$component"
+          codesign --verify --deep --strict --verbose=2 "$component"
           mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+          rm -rf "$HOME/Library/Audio/Plug-Ins/Components/BLACK HOLE.component"
           ditto "$component" "$HOME/Library/Audio/Plug-Ins/Components/BLACK HOLE.component"
+          sudo mkdir -p "/Library/Audio/Plug-Ins/Components"
+          sudo rm -rf "/Library/Audio/Plug-Ins/Components/BLACK HOLE.component"
+          sudo ditto "$component" "/Library/Audio/Plug-Ins/Components/BLACK HOLE.component"
+          sudo killall -9 AudioComponentRegistrar || true
           killall -9 AudioComponentRegistrar || true
-          auval -v aufx BlHo DaPr
+          registered=0
+          for attempt in $(seq 1 15); do
+            if auval -a 2>&1 | grep -q "BlHo"; then
+              registered=1
+              break
+            fi
+            sleep 1
+            sudo killall -9 AudioComponentRegistrar || true
+          done
+          if [ "$registered" -ne 1 ]; then
+            echo "::error title=AU Registration Failed::AudioComponentRegistrar did not register aufx BlHo DaPr"
+            auval -a || true
+            exit 1
+          fi
+          if ! auval -v aufx BlHo DaPr > auval.log 2>&1; then
+            tail_msg=$(tail -n 30 auval.log | tr '\n' ' ')
+            echo "::error title=auval Validation Failed::$tail_msg"
+            cat auval.log
+            exit 1
+          fi
+          cat auval.log
           ditto -c -k --keepParent "$component" Black-Hole-macOS-Universal-AU.zip
+          shasum_out=$(shasum -a 256 Black-Hole-macOS-Universal-AU.zip)
+          size_out=$(wc -c < Black-Hole-macOS-Universal-AU.zip | tr -d ' ')
+          auval_pass=$(grep -E "AU VALIDATION SUCCEEDED" auval.log | tail -n 1 || echo "PASSED")
+          echo "::notice title=macOS Universal AU Verified::archs=[$archs] validation=[$auval_pass] size=${size_out}B sha256=${shasum_out%% *}"
       - uses: actions/upload-artifact@v4
         with:
           name: Black-Hole-macOS-Universal-AU
           path: Black-Hole-macOS-Universal-AU.zip
           if-no-files-found: error
-
-

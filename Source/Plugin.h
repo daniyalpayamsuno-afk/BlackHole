@@ -1,5 +1,6 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <limits>
 #include "Engine.h"
 #include "Presets.h"
 class BlackHole final : public juce::AudioProcessor {
@@ -12,7 +13,8 @@ public:
     std::atomic<int> program{0};
     BlackHole();
     void prepareToPlay(double,int) override;
-    void releaseResources() override {}
+    void releaseResources() override;
+    void reset() override;
     void processBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&) override;
     void processBlockBypassed(juce::AudioBuffer<float>&,juce::MidiBuffer&) override;
     bool isBusesLayoutSupported(const BusesLayout&) const override;
@@ -23,9 +25,13 @@ public:
     bool acceptsMidi()const override{return false;}
     bool producesMidi()const override{return false;}
     bool isMidiEffect()const override{return false;}
-    double getTailLengthSeconds()const override{return raw[7]->load()>.5f?3600.:12.;}
+    double getTailLengthSeconds()const override{
+        if(raw[7]->load(std::memory_order_relaxed)>.5f)
+            return wrapperType==wrapperType_VST3?std::numeric_limits<double>::infinity():3600.;
+        return 12.;
+    }
     int getNumPrograms()override{return 50;}
-    int getCurrentProgram()override{return program.load();}
+    int getCurrentProgram()override{return program.load(std::memory_order_relaxed);}
     void setCurrentProgram(int)override;
     const juce::String getProgramName(int i)override{return juce::isPositiveAndBelow(i,50)?factory[i].name:"";}
     void changeProgramName(int,const juce::String&)override{}
@@ -36,4 +42,3 @@ private:
     void run(juce::AudioBuffer<float>&,bool);
     std::array<Engine,2> engines;
 };
-
